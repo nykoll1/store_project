@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>ნამდვილად გინდა წაშლა?</h2>
+<p>{{ object.title }}</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Delete</button>
+  <a href="{% url 'product_detail' object.id %}">Cancel</a>
+</form>
+
+{% endblock %}

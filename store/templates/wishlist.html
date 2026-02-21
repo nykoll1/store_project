@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Wishlist</h2>
+<ul>
+  {% for p in products %}
+    <li>
+      <a href="{% url 'product_detail' p.id %}">{{ p.title }}</a>
+
+      <form method="post" action="{% url 'wishlist_toggle' p.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Remove</button>
+      </form>
+    </li>
+  {% empty %}
+    <li>Your wishlist is empty.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

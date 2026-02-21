@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>{{ product.title }}</h1>
+
+<div>
+  {% for img in product.images.all %}
+    <img src="{{ img.image.url }}" width="200">
+  {% empty %}
+    <p>No images</p>
+  {% endfor %}
+</div>
+
+<p>{{ product.description }}</p>
+<p><strong>Price:</strong> {{ product.price }}</p>
+<p><strong>Quantity:</strong> {{ product.quantity }}</p>
+
+{% if product.is_sale %}
+  <p><strong>SALE:</strong> Yes</p>
+{% endif %}
+
+<p><strong>Available:</strong> {{ product.is_available }}</p>
+
+<hr>
+
+{% if user.is_authenticated %}
+  <form method="post" action="{% url 'wishlist_toggle' product.id %}">
+    {% csrf_token %}
+    {% if user in product.wishlist.all %}
+      <button type="submit">Remove from wishlist</button>
+    {% else %}
+      <button type="submit">Add to wishlist</button>
+    {% endif %}
+  </form>
+{% endif %}
+
+<a href="{% url 'product_update' product.id %}">Update</a>
+<a href="{% url 'product_delete' product.id %}">Delete</a>
+
+{% endblock %}

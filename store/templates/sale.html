@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Sale Products</h1>
+
+<ul>
+  {% for p in products %}
+  <div>
+  {% include "components/product_card.html" with product=p %}
+
+ 
+    <a href="{% url 'product_update' p.id %}">Update</a>
+    <a href="{% url 'product_delete' p.id %}">Delete</a>
+  </div>
+
+{% empty %}
+  <p>No sale products</p>
+{% endfor %}
+</ul>
+
+{% endblock %}

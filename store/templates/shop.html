@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Shop</h1>
+
+<h3>Categories</h3>
+<ul>
+  {% for c in categories %}
+    <li>
+      <a href="{% url 'category_products' c.id %}">
+        {{ c.title }} ({{ c.product_count }})
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+<h3>All available products</h3>
+
+ {% for p in products %}
+    {% include "components/product_card.html" with product=p %}
+{% endfor %}
+
+
+<h3>Last 5 products</h3>
+<ul>
+  {% for p in last_products %}
+    <li>{{ p.title }}</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

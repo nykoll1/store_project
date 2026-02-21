@@ -1,0 +1,21 @@
+<h2>Register</h2>
+{% extends "base.html" %}
+{% block content %}
+{% if user_form.errors %}
+  <div style="color:red;">
+    {{ user_form.errors }}
+  </div>
+{% endif %}
+
+{% if profile_form.errors %}
+  <div style="color:red;">
+    {{ profile_form.errors }}
+  </div>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    {{ user_form.as_p }}
+    {{ profile_form.as_p }}
+    <button type="submit">Register</button>
+</form>
+{% endblock %}

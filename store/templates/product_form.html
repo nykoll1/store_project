@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% if object %}
+  <h1>Update Product</h1>
+{% else %}
+  <h1>Add Product</h1>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  
+  {{ form.as_p }}
+
+  <hr>
+
+  <h4>Product images</h4>
+
+  {{ images_formset.management_form }}
+  {% for f in images_formset %}
+    {{ f.as_p }}
+  {% endfor %}
+
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+
+{% endblock %}

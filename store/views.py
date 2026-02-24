@@ -21,7 +21,7 @@ class HomeView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        context["products"] = Product.objects.filter(is_available=True)
+        context["products"] = Product.objects.filter(is_available=True)[:3]
 
         context["categories"] = Category.objects.annotate(
             product_count=Count("products")
@@ -32,6 +32,7 @@ class SaleProductsView(ListView):
     model = Product
     template_name = "sale.html"
     context_object_name = "products"
+    paginate_by = 3
 
     def get_queryset(self):
         return Product.objects.filter(
@@ -42,6 +43,7 @@ class CategoryProductsView(ListView):
     model = Product
     template_name = "category_products.html"
     context_object_name = "products"
+    paginate_by = 3
 
     def get_queryset(self):
         return Product.objects.filter(
@@ -124,6 +126,7 @@ class ShopProductsView(ListView):
     model = Product
     template_name = "shop.html"
     context_object_name = "products"
+    paginate_by = 3 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["categories"] = Category.objects.annotate(

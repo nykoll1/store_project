@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'store',
     'debug_toolbar',
     'user',
+    
 ]
 
 MIDDLEWARE = [
@@ -52,6 +53,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'store.middleware.MaintenanceModeMiddleware',
 ]
 
 ROOT_URLCONF = 'store_project.urls'
@@ -132,3 +134,4 @@ LOGOUT_REDIRECT_URL = "home"
 LOGIN_URL = "login"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+MAINTENANCE_MODE = False

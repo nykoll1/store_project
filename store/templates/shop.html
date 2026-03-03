@@ -15,6 +15,45 @@
 </ul>
 
 <h3>All available products</h3>
+<form method="get" class="mb-4">
+
+  
+
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}"
+        {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}>
+        {{ c.title }} ({{ c.product_count }})
+      </option>
+    {% endfor %}
+  </select>
+   <input type="number"
+       name="min_price"
+       placeholder="Min price"
+       value="{{ request.GET.min_price }}">
+
+<input type="number"
+       name="max_price"
+       placeholder="Max price"
+       value="{{ request.GET.max_price }}">
+  <select name="sort">
+    <option value="">Newest</option>
+    <option value="price_asc"
+      {% if selected_sort == "price_asc" %}selected{% endif %}>
+      Price ↑
+    </option>
+    <option value="price_desc"
+      {% if selected_sort == "price_desc" %}selected{% endif %}>
+      Price ↓
+    </option>
+  </select>
+
+  <button type="submit">Apply</button>
+  <a href="{% url 'shop' %}">Reset</a>
+
+</form>
+
 
  <div class="row justify-content-center">
   {% for p in products %}
@@ -34,7 +73,8 @@
   </span>
 
   {% if page_obj.has_next %}
-    <a class="btn btn-outline-secondary" href="?page={{ page_obj.next_page_number }}">Next</a>
+    <a class="btn btn-outline-secondary" href="?q={{ q_value }}&category={{ selected_category }}&sort={{ selected_sort }}&page={{ page_obj.next_page_number }}"
+>Next</a>
     <a class="btn btn-outline-secondary" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
   {% endif %}
 </div>

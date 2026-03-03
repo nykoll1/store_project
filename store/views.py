@@ -14,6 +14,7 @@ from .forms import ProductCreateForm, ProductUpdateForm, ProductImageFormSet
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.views import View
+from django.db.models import Q, Count
 
 class HomeView(TemplateView):
     template_name = "home.html"
@@ -126,12 +127,44 @@ class ShopProductsView(ListView):
     model = Product
     template_name = "shop.html"
     context_object_name = "products"
-    paginate_by = 3 
+    paginate_by = 3
+
+    def get_queryset(self):
+        queryset = Product.objects.filter(is_available=True)
+
+        q = self.request.GET.get("q")
+        if q:
+            queryset = queryset.filter(
+                Q(title__icontains=q) |
+                Q(description__icontains=q)
+            )
+        category_id = self.request.GET.get("category")
+        if category_id:
+            queryset = queryset.filter(category_id=category_id)
+        min_price = self.request.GET.get("min_price")
+        max_price = self.request.GET.get("max_price")
+
+        if min_price:
+            queryset = queryset.filter(price__gte=min_price)
+
+        if max_price:
+            queryset = queryset.filter(price__lt=max_price)
+        sort = self.request.GET.get("sort")
+        if sort == "price_asc":
+            queryset = queryset.order_by("price")
+        elif sort == "price_desc":
+            queryset = queryset.order_by("-price")
+        else:
+            queryset = queryset.order_by("-created_at")
+
+        return queryset
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["categories"] = Category.objects.annotate(
-            product_count=Count("products")
-        )
+        context["categories"] = Category.objects.annotate(product_count=Count("products"))
+        context["q_value"] = self.request.GET.get("q", "")
+        context["selected_category"] = self.request.GET.get("category", "")
+        context["selected_sort"] = self.request.GET.get("sort", "")
         return context
 class ToggleWishlistView(LoginRequiredMixin, View):
     def post(self, request, id):

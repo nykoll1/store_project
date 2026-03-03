@@ -105,18 +105,27 @@
             </div>
             <div class="col-md-4 col-lg-6 text-center">
                 <div class="position-relative ps-4">
-                    <div class="d-flex border rounded-pill">
-                        <input class="form-control border-0 rounded-pill w-100 py-3" type="text"
-                            data-bs-target="#dropdownToggle123" placeholder="Search Looking For?">
-                        <select class="form-select text-dark border-0 border-start rounded-0 p-3" style="width: 200px;">
-                            <option value="All Category">All Category</option>
-                            <option value="Pest Control-2">books</option>
-                            <option value="Pest Control-3">clothes</option>
-                            <option value="Pest Control-4">Electronics</option>
-                        </select>
-                        <button type="button" class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;"><i
-                                class="fas fa-search"></i></button>
-                    </div>
+                    <form method="get" action="{% url 'shop' %}">
+                        <div class="d-flex border rounded-pill">
+                            <input class="form-control border-0 rounded-pill w-100 py-3" type="text" name="q"
+                                placeholder="Search Looking For?" value="{{ request.GET.q }}">
+                            <select name="category" class="form-select text-dark border-0 border-start rounded-0 p-3"
+                                style="width: 200px;">
+                                <option value="">All Category</option>
+                                {% for c in categories %}
+                                <option value="{{ c.id }}">
+                                    {{ c.title }}
+                                </option>
+                                {% endfor %}
+                            </select>
+
+
+                            <button type="submit" class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;">
+                                <i class="fas fa-search"></i>
+                            </button>
+
+                        </div>
+                    </form>
                 </div>
             </div>
             <div class="col-md-4 col-lg-3 text-center text-lg-end">
@@ -179,7 +188,7 @@
                             <a href="{% url 'sale_products' %}" class="nav-item nav-link">Sale products</a>
                             <a href="{% url 'product_create' %}" class="nav-item nav-link">Add product</a>
                             <a href="contact.html" class="nav-item nav-link me-2">Contact</a>
-                           {% if user.is_authenticated %}
+                            {% if user.is_authenticated %}
                             <a href="{% url 'wishlist' %}" class="nav-item nav-link">Wishlist</a>
                             <a href="{% url 'profile' %}" class="nav-item nav-link">Profile</a>
                             <a href="{% url 'logout' %}" class="nav-item nav-link">Logout</a>
